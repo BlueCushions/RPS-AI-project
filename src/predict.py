@@ -43,10 +43,11 @@ def load_model_bundle(model_path: Path = MODEL_PATH) -> dict:
 
 
 def create_image_landmarker(model_path: Path = LANDMARKER_PATH) -> mp.tasks.vision.HandLandmarker:
-    if not model_path.exists():
-        raise FileNotFoundError(f"MediaPipe 모델 파일이 없습니다: {model_path}")
+    resolved_path = ensure_hand_landmarker(model_path)
+    if not resolved_path.exists():
+        raise FileNotFoundError(f"MediaPipe 모델 파일이 없습니다: {resolved_path}")
 
-    base_options = mp.tasks.BaseOptions(model_asset_path=str(model_path))
+    base_options = mp.tasks.BaseOptions(model_asset_path=str(resolved_path))
     running_mode = mp.tasks.vision.RunningMode.IMAGE
     options = mp.tasks.vision.HandLandmarkerOptions(
         base_options=base_options,
