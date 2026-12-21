@@ -9,6 +9,18 @@ import mediapipe as mp
 import numpy as np
 import pandas as pd
 
+import urllib.request
+HAND_LANDMARKER_URL = (
+    "https://storage.googleapis.com/mediapipe-models/"
+    "hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task"
+)
+
+def ensure_hand_landmarker(task_path: Path) -> Path:
+    task_path = Path(task_path)
+    if not task_path.exists():
+        task_path.parent.mkdir(parents=True, exist_ok=True)
+        urllib.request.urlretrieve(HAND_LANDMARKER_URL, task_path)
+    return task_path
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 MODEL_PATH = PROJECT_ROOT / "models" / "rps_clf.joblib"
