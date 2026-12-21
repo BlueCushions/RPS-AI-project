@@ -16,6 +16,9 @@ from src.predict import (
     predict_video,
 )
 
+BASE_DIR = Path(__file__).resolve().parent
+APP_MODEL_PATH = BASE_DIR / "models" / "rps_clf.joblib"
+APP_TASK_PATH = BASE_DIR / "models" / "hand_landmarker.task"
 
 LABEL_KO = {
     "rock": "바위",
