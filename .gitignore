@@ -1,0 +1,15 @@
+# 가상환경 / IDE
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.idea/
+*.iml
+
+# 원본 영상 및 대용량 모델/데이터(필요에 따라 조절)
+data/raw_videos/
+data/landmarks.csv
+
+# OS 임시 파일
+.DS_Store
+Thumbs.db
